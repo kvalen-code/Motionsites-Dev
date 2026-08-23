@@ -1,9 +1,9 @@
 ---
-name: signai-plan
-description: Turn a vague project idea into a concrete page-and-block build plan, then source each block from the signAI library instead of generating from scratch. Use when someone describes a site or app they want to build ("I want to make a site for...", "build me a landing page") and has not yet decided what pages or sections it needs — especially non-developers. Also use on "plan my site", "what pages do I need", "/signai-plan".
+name: ryai-plan
+description: Turn a vague project idea into a concrete page-and-block build plan, then source each block from the RYAI library instead of generating from scratch. Use when someone describes a site or app they want to build ("I want to make a site for...", "build me a landing page") and has not yet decided what pages or sections it needs — especially non-developers. Also use on "plan my site", "what pages do I need", "/ryai-plan".
 ---
 
-# signAI Plan
+# RYAI Plan
 
 Turn "I want to build X" into a build plan, then fill it from real components.
 
@@ -93,7 +93,7 @@ between downloading files and generating.
 
 Show the plan. Ask if it looks right. Fix what they want changed.
 
-**Do not start building here.** Building is `signai-build`. Tell them the plan is saved
+**Do not start building here.** Building is `ryai-build`. Tell them the plan is saved
 in `PROJECT.md` and building is the next step.
 
 If any chosen block is locked, say plainly which membership tier it needs and let them

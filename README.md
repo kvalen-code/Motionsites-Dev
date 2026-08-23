@@ -1,17 +1,51 @@
-# RYAI for Claude Code
+<div align="center">
 
-**Describe the site you want in plain language. Get a build plan. Then build it from
-1,600+ production-ready prompts and real React components — not from scratch.**
+<a href="https://motionsites.dev">
+  <img src="https://motionsites.dev/logo-wordmark.png" alt="RYAI" width="360">
+</a>
 
-A [Claude Code](https://claude.com/claude-code) plugin (skills + MCP server) for
-[motionsites.dev](https://motionsites.dev) / [ryai.ai](https://ryai.ai).
+### Describe the site you want. Get a build plan. Then build it from real components.
+
+**1,600+ production-ready prompts and React components, wired into your AI coding tool.**
+
+[motionsites.dev](https://motionsites.dev) · [ryai.ai](https://ryai.ai) · [Browse the library](https://motionsites.dev/prompts)
+
+[English](README.md) · [简体中文](README.zh-CN.md)
+
+</div>
+
+---
+
+## Works with any AI coding tool
+
+The **MCP server** is an open [Model Context Protocol](https://modelcontextprotocol.io)
+endpoint — it works in anything that speaks MCP:
+
+> Claude Code · Claude Desktop · ChatGPT · Cursor · VS Code (Copilot) · Windsurf · Cline · Zed · and any other MCP client
+
+```
+https://motionsites.dev/api/mcp
+```
+
+The **planning and build guidance** ships in two formats so no tool is left out:
+
+| Your tool | Use |
+|---|---|
+| Claude Code | Install the plugin — skills load automatically |
+| Codex · Cursor · Windsurf · Zed · Gemini CLI · Devin · Junie · Aider · goose · VS Code | Copy [`AGENTS.md`](AGENTS.md) into your project root |
+| Anything else | Point your agent at [`AGENTS.md`](AGENTS.md) — it's plain Markdown |
+
+### Claude Code
 
 ```
 /plugin marketplace add kvalen-code/Motionsites-Dev
-/plugin install signai
+/plugin install ryai
 ```
 
-Searching the library is free and needs no account.
+### Everything else
+
+Add the MCP server in your tool's settings, then drop [`AGENTS.md`](AGENTS.md) into your
+project. Searching the library needs no account.
 
 ---
 
@@ -27,16 +61,15 @@ Measured on a typical eight-block landing page:
 
 | | Input | Output | Approx. cost |
 |---|---|---|---|
-| **With this plugin** | 13K | 7.5K | **$0.15** |
+| **With RYAI** | 13K | 7.5K | **$0.15** |
 | Generating from scratch (incl. ~2.5 rounds of rework) | 30K | 60K | **$0.99** |
 
-A single component averages ~10,000 characters of TSX. Fetching two of them through
-this plugin costs about **1,166 characters** of context, because only the download URLs
-come back — the code goes to disk.
+A single component averages ~10,000 characters of TSX. Fetching two of them costs about
+**1,166 characters** of context — only the download URLs come back, the code goes to disk.
 
 ### It doesn't ask you technical questions
 
-The planning skill asks **five questions, maximum**, and none of them are jargon:
+Five questions, maximum, and none of them jargon:
 
 > Do people need to log in or save data? — *not* "do you need a backend"
 > What feel are you after? — *not* "neumorphism or brutalism"
@@ -45,9 +78,9 @@ Stack, routing and file layout are decided for you. You answer what the site *do
 
 ### The blocks are real, not descriptions of blocks
 
-Every block in your plan is a real item from the library, found by searching it — never
-a slug the model invented. 57% ship working React + Tailwind code with their dependency
-list; the rest ship a detailed prompt to generate from.
+Every block in your plan is a real item found by searching the library — never a slug
+the model invented. 57% ship working React + Tailwind code with their dependency list;
+the rest ship a detailed prompt to generate from.
 
 ---
 
@@ -61,18 +94,18 @@ list; the rest ship a detailed prompt to generate from.
 | `sites` | Whole single-page sites |
 | `apps` | Dashboards, mobile app UIs, tool interfaces |
 | `backgrounds` | Looping background video and gradients |
-| `skill-mcp` | A curated index of other people's Claude skills and MCP servers |
+| `skill-mcp` | A curated index of other people's agent skills and MCP servers |
 
 Two collections: **Motionsites** (700+) and **Jiro** (1,000+). Built with React,
 TypeScript, Tailwind CSS, Framer Motion / Motion, GSAP and Lucide.
 
 ---
 
-## The two skills
+## How it works
 
-### `signai-plan`
+### 1. Plan
 
-Turns "I want to make a site for my coffee shop" into a `PROJECT.md` with a real block
+"I want to make a site for my coffee shop" becomes a `PROJECT.md` with a real block
 named for every section:
 
 ```markdown
@@ -84,12 +117,10 @@ Stack: Next.js + Tailwind
 - [ ] pricing   — nimbus-pricing               (prompt)
 ```
 
-`(code)` and `(prompt)` decide how each block gets built.
+### 2. Build
 
-### `signai-build`
-
-Works through the plan. Blocks with code download to disk; blocks without get generated
-from their prompt, one at a time. Dependencies install once, as a union.
+`(code)` blocks download to disk. `(prompt)` blocks get generated from their body, one
+at a time. Dependencies install once, as a union.
 
 ---
 
@@ -103,14 +134,15 @@ from their prompt, one at a time. Dependencies install once, as a union.
 | `get_scaffold` | API key | Git clone URLs for a full starter template |
 
 API keys are created at
-[motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys).
+[motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys) and
+sent as `Authorization: Bearer sk-ryai-...`.
 
 ## Status
 
 | Piece | State |
 |---|---|
-| `signai-plan` skill | Works today |
-| `signai-build` skill | Works today |
+| `ryai-plan` / `ryai-build` skills | Works today |
+| `AGENTS.md` for other tools | Works today |
 | `search_prompts` | **Live** — free, no account |
 | `get_prompt` / `fetch_blocks` / `get_scaffold` | Built, shipping with the next release |
 
@@ -121,13 +153,12 @@ Search works right now without signing in. The rest lands shortly.
 ## Pricing
 
 Browsing and searching are free. Fetching prompt bodies, component code and scaffolds
-needs a membership — **$39–$179/year** depending on tier. See
-[motionsites.dev](https://motionsites.dev) or [ryai.ai](https://ryai.ai).
+needs a membership — **$39–$179/year** depending on tier.
+See [motionsites.dev](https://motionsites.dev) or [ryai.ai](https://ryai.ai).
 
 ## Links
 
-- **Library & membership** — [motionsites.dev](https://motionsites.dev) ·
-  [ryai.ai](https://ryai.ai)
+- **Library & membership** — [motionsites.dev](https://motionsites.dev) · [ryai.ai](https://ryai.ai)
 - **Browse prompts** — [motionsites.dev/prompts](https://motionsites.dev/prompts)
 - **Create an API key** — [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys)
 

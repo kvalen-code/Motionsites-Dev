@@ -1,9 +1,9 @@
 ---
-name: signai-build
-description: Build the pages in a PROJECT.md plan by pulling real components and prompts from the signAI library instead of writing every block from scratch. Use after signai-plan has written a PROJECT.md, or when someone says "build the plan", "start building", "/signai-build". Also use when a project already has a PROJECT.md with an unchecked block list.
+name: ryai-build
+description: Build the pages in a PROJECT.md plan by pulling real components and prompts from the RYAI library instead of writing every block from scratch. Use after ryai-plan has written a PROJECT.md, or when someone says "build the plan", "start building", "/ryai-build". Also use when a project already has a PROJECT.md with an unchecked block list.
 ---
 
-# signAI Build
+# RYAI Build
 
 Work through `PROJECT.md` one block at a time, sourcing each from the library.
 
@@ -11,7 +11,7 @@ Work through `PROJECT.md` one block at a time, sourcing each from the library.
 
 ## Before starting
 
-Read `PROJECT.md`. No plan file → run `signai-plan` first, do not improvise a page list.
+Read `PROJECT.md`. No plan file → run `ryai-plan` first, do not improvise a page list.
 
 Every block line carries `(code)` or `(prompt)`. That tag decides the route, and the two
 routes are not interchangeable:

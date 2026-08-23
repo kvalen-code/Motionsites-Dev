@@ -1,5 +1,5 @@
 {
-  "name": "signai",
+  "name": "ryai",
   "version": "0.2.0",
   "description": "Plan a site in plain language, then build it from 1,600+ production-ready prompts and real React components instead of generating everything from scratch. Connects Claude Code to the RYAI / motionsites.dev library.",
   "author": {
@@ -18,7 +18,7 @@
     }
   },
   "mcpServers": {
-    "signai": {
+    "ryai": {
       "type": "http",
       "url": "https://motionsites.dev/api/mcp",
       "headers": {
