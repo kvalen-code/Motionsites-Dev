@@ -1,0 +1,42 @@
+{
+  "name": "signai",
+  "version": "0.2.0",
+  "description": "Plan a site in plain language, then build it from 1,600+ production-ready prompts and real React components instead of generating everything from scratch. Connects Claude Code to the RYAI / motionsites.dev library.",
+  "author": {
+    "name": "RYAI",
+    "url": "https://motionsites.dev"
+  },
+  "skills": [
+    "./skills/"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "RYAI API key",
+      "description": "Optional. Searching the library works without it. Needed to fetch prompt bodies, component code, and scaffolds. Create one at https://motionsites.dev/dashboard/mcp-keys",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "signai": {
+      "type": "http",
+      "url": "https://motionsites.dev/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  },
+  "homepage": "https://motionsites.dev",
+  "repository": "https://github.com/kvalen-code/Motionsites-Dev",
+  "keywords": [
+    "claude-code",
+    "mcp",
+    "ui-components",
+    "react",
+    "tailwind",
+    "landing-page",
+    "templates",
+    "ai-coding",
+    "prompts"
+  ]
+}

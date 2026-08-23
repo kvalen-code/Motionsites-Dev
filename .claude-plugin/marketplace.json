@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "signai",
+  "description": "Claude Code plugin for the RYAI / motionsites.dev library: plan a site in plain language, then build it from 1,600+ production-ready prompts and real React components.",
+  "owner": {
+    "name": "RYAI",
+    "url": "https://motionsites.dev"
+  },
+  "plugins": [
+    {
+      "name": "signai",
+      "description": "Guided planning for non-developers, then real components instead of from-scratch generation.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}
