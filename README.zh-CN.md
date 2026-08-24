@@ -140,9 +140,10 @@ API Key 在 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboa
 | `ryai-plan` / `ryai-build` 技能 | 已可用 |
 | 面向其它工具的 `AGENTS.md` | 已可用 |
 | `search_prompts` | **已上线**——免费，无需账号 |
-| `get_prompt` / `fetch_blocks` / `get_scaffold` | 已开发完成，随下个版本发布 |
+| `get_prompt` / `fetch_blocks` / `get_scaffold` | **已上线**——需要 API Key |
 
-搜索现在就能用，不用登录。其余部分即将上线。
+全部已上线。搜索不需要账号；取正文、代码与脚手架需要在
+[motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys) 创建 Key。
 
 ---
 

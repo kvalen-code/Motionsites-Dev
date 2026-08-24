@@ -144,9 +144,10 @@ sent as `Authorization: Bearer sk-ryai-...`.
 | `ryai-plan` / `ryai-build` skills | Works today |
 | `AGENTS.md` for other tools | Works today |
 | `search_prompts` | **Live** — free, no account |
-| `get_prompt` / `fetch_blocks` / `get_scaffold` | Built, shipping with the next release |
+| `get_prompt` / `fetch_blocks` / `get_scaffold` | **Live** — needs an API key |
 
-Search works right now without signing in. The rest lands shortly.
+Everything is live. Searching needs no account; fetching bodies, code and scaffolds
+needs a key from [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys).
 
 ---
 
