@@ -104,7 +104,16 @@ Tailwind CSS、Framer Motion / Motion、GSAP、Lucide。
 
 ### 1. 规划
 
-「我想给我的咖啡店做个网站」会变成一份 `PROJECT.md`，每个区块都指向真实素材：
+先问，再规划。一句话的需求不会直接产出方案——技能会一次问一个问题：给谁看、访客要能做什么、已经确定要哪些页面，并且在搜索**之前**先把**风格方向**定下来（同一个 hero 有十几种视觉语言，事后挑等于搜两遍）。
+
+最多五个问题，全是人话：
+
+> 访客来这里要能做什么？——*而不是*「需要后端吗」
+> 你希望它看起来什么感觉？——*而不是*「新拟物还是野兽派」
+
+技术栈、路由与目录结构由技能决定，你只回答「网站做什么」和「看起来什么感觉」。
+
+定完之后，「我想给我的咖啡店做个网站」会变成一份 `PROJECT.md`，每个区块都指向真实素材：
 
 ```markdown
 # 咖啡店网站
@@ -130,6 +139,13 @@ Tailwind CSS、Framer Motion / Motion、GSAP、Lucide。
 | `fetch_blocks` | API Key | 每个文件一个签名下载地址 + 依赖清单——代码不进上下文 |
 | `get_scaffold` | API Key | 完整脚手架模板的 git clone 地址 |
 
+光有 API Key 不够：`get_prompt`、`fetch_blocks`、`get_scaffold` 每次调用都会校验会员身份。两档：
+
+- **MCP 调用只认永久通行证。** `get_prompt`、`fetch_blocks`、`get_scaffold` 对任意年费档
+  一律返回 `{"error":"membership_required","tier":"lifetime"}`；`search_prompts` 仍免费。
+- **站内浏览器浏览**阶梯不变——年费可看普通区块——但 Skill / MCP 接入说明
+  （`kind: "skill-mcp"`）同样只随永久档提供。
+
 API Key 在 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys)
 创建，以 `Authorization: Bearer sk-ryai-...` 发送。
 
@@ -142,16 +158,16 @@ API Key 在 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboa
 | `search_prompts` | **已上线**——免费，无需账号 |
 | `get_prompt` / `fetch_blocks` / `get_scaffold` | **已上线**——需要 API Key |
 
-全部已上线。搜索不需要账号；取正文、代码与脚手架需要在
-[motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys) 创建 Key。
+全部已上线。搜索不需要账号；取正文、代码与脚手架需要 API Key **与有效会员**，
+两者都在 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys) 获取。
 
 ---
 
 ## 价格
 
 浏览与搜索免费。取提示词正文、组件代码与脚手架需要会员——
-按档位 **$39–$179/年**。详见 [motionsites.dev](https://motionsites.dev)
-或 [ryai.ai](https://ryai.ai)。
+按档位 **$39–$269/年**，或一次性永久通行证；Skill / MCP 接入说明只随永久档提供。
+详见 [motionsites.dev](https://motionsites.dev) 或 [ryai.ai](https://ryai.ai)。
 
 ## 链接
 

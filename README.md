@@ -67,14 +67,20 @@ Measured on a typical eight-block landing page:
 A single component averages ~10,000 characters of TSX. Fetching two of them costs about
 **1,166 characters** of context — only the download URLs come back, the code goes to disk.
 
-### It doesn't ask you technical questions
+### It asks before it plans
 
-Five questions, maximum, and none of them jargon:
+No plan comes out of a one-line request. The skill asks one question at a time — who the
+site is for, what a visitor must be able to do, which pages they already know they need —
+and settles the **style direction** before it searches, because the same hero exists in a
+dozen visual languages and picking one after the fact means searching twice.
 
-> Do people need to log in or save data? — *not* "do you need a backend"
-> What feel are you after? — *not* "neumorphism or brutalism"
+Five questions at most, none of them jargon:
 
-Stack, routing and file layout are decided for you. You answer what the site *does*.
+> What must a visitor be able to do here? — *not* "do you need a backend"
+> What should it feel like? — *not* "neumorphism or brutalism"
+
+Stack, routing and file layout are decided for you. You answer what the site *does* and
+what it should feel like.
 
 ### The blocks are real, not descriptions of blocks
 
@@ -129,9 +135,19 @@ at a time. Dependencies install once, as a union.
 | Tool | Auth | Returns |
 |---|---|---|
 | `search_prompts` | none | Matching blocks: title, description, preview, whether it ships code, which tier it needs |
+| `get_prompt` / `fetch_blocks` / `get_scaffold` | API key **+ membership** | Bodies, component code and scaffolds — gated server-side |
 | `get_prompt` | API key | One prompt body, for blocks with no prebuilt code |
 | `fetch_blocks` | API key | One signed download URL per file, plus dependencies — code never enters context |
 | `get_scaffold` | API key | Git clone URLs for a full starter template |
+
+An API key alone is not enough: `get_prompt`, `fetch_blocks` and `get_scaffold` check
+your membership on every call. Two levels:
+
+- **MCP calls are lifetime-only.** `get_prompt`, `fetch_blocks` and `get_scaffold` work
+  for permanent (lifetime) passes; a yearly pass of any tier gets
+  `{"error":"membership_required","tier":"lifetime"}`. `search_prompts` stays free.
+- **In the browser**, the ladder is unchanged — a yearly pass opens ordinary blocks —
+  except the Skill / MCP guides (`kind: "skill-mcp"`), which are lifetime-only there too.
 
 API keys are created at
 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys) and
@@ -147,14 +163,16 @@ sent as `Authorization: Bearer sk-ryai-...`.
 | `get_prompt` / `fetch_blocks` / `get_scaffold` | **Live** — needs an API key |
 
 Everything is live. Searching needs no account; fetching bodies, code and scaffolds
-needs a key from [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys).
+needs an API key **and an active membership**, both from
+[motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys).
 
 ---
 
 ## Pricing
 
 Browsing and searching are free. Fetching prompt bodies, component code and scaffolds
-needs a membership — **$39–$179/year** depending on tier.
+needs a membership — **$39–$269/year**, or a one-time lifetime pass, depending on tier.
+The Skill / MCP guides are sold with the permanent tiers only.
 See [motionsites.dev](https://motionsites.dev) or [ryai.ai](https://ryai.ai).
 
 ## Links

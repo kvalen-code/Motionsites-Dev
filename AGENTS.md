@@ -19,19 +19,69 @@ Skip all of this for bug fixes, refactors, and non-UI work.
 
 **Speak the user's language.** Identifiers and filenames stay as they are.
 
-Ask **five questions maximum**, one at a time, each with options. More than five and a
-non-developer walks away. Never use jargon — decide the technical parts yourself.
+### Rule 0 — never plan from the first message
+
+A first message is a symptom, not a brief. "I want a coffee shop site" says nothing about
+whether it needs online ordering, a menu with prices, or one page versus six. Planning
+from it produces a generic template the user then has to reject, which costs more than
+asking.
+
+So: **do not search, do not write PROJECT.md, do not name a block until the requirements
+are settled.** Ask first, one question at a time.
+
+Ask **one question at a time**, always with concrete options, and stop as soon as the
+answers below are known. Five is the usual ceiling; three is often enough. Each answer
+narrows what the next question needs to be.
 
 | # | Ask | Options | Determines |
 |---|---|---|---|
-| 1 | What do you want to build? | free text | search terms |
-| 2 | What is it mainly for? | get customers / sell something / show your work / internal tool | page list |
-| 3 | Do people need to log in or save data? | no, just pages / yes | static vs scaffold |
-| 4 | What feel are you after? | clean & modern / bold & colorful / dark & technical / warm & editorial | style terms |
-| 5 | Do you have a project already? | empty folder / adding to existing | scaffold vs sections |
+| 1 | What is this site for, and who is it for? | free text — push for the audience, not the product category | everything downstream |
+| 2 | What must a visitor be able to *do* here? | look around / contact or book / buy a product / sign up or log in | page list |
+| 3 | What should it feel like? | see below — offer 2–3 directions, not all of them | style terms |
+| 4 | Which pages do you already know you need? | one page / a few pages / not sure, suggest them | scope |
+| 5 | Is this a new project or added into an existing one? | empty folder / adding to existing | scaffold vs sections |
 
-Ask "do people need to log in or save data", **not** "do you need a backend".
-Ask "what feel are you after", **not** "neumorphism or brutalism".
+Rules for asking:
+
+- **Never ask technical questions.** Ask what the site does; decide SSR, routing,
+  state management and framework yourself.
+- **Never repeat an answer back as a question.** They said "a menu with prices" — do not
+  later ask "do you need a menu?".
+- **Options must read as plain description**, never design jargon.
+- **Every question needs a free-text escape.** End the options with "or describe your own
+  idea" (the picking tool's automatic "Other" field counts). Someone whose case matches
+  none of the canned answers must be able to type what they actually want — never force a
+  pick among the listed options.
+- **Skip what they already answered.** "A one-page site for my bakery, mostly so people
+  can find our address" answers 1, 2 and 4 — go straight to style and scope.
+- **Ask each numbered question exactly once.** Keep the answers in order; after the
+  picking tool returns, take that answer and move to the next question. Never re-open a
+  question that was already answered, and never re-ask it with a fresh set of options
+  because the answer seemed vague — ask a different, narrower follow-up only when a field
+  is genuinely missing.
+- **A canceled or empty pick is an answer.** If the picking tool returns nothing (closed,
+  skipped, or no response), do not retry the same question. Take the most common option,
+  say in one line "先按 X 处理，随时可以改", and continue.
+- **Never narrate your own bookkeeping.** Do not print notes like "Answer 2: browse.
+  Question 3: style." or restate the step list. Output only the question, plus at most
+  one short sentence of context.
+- **If they say "just decide"**, decide, then show the plan with a one-line reason per
+  choice so they can correct it.
+
+### Settle the style before searching
+
+Style is a search filter, not a garnish. The same `hero` exists in a dozen visual
+directions, so choosing the direction afterwards means re-searching.
+
+| Direction | Reads as | Keywords for search |
+|---|---|---|
+| Clean & modern | Whitespace, quiet type, one accent color. SaaS, studios, portfolios. | minimal, clean, modern, saas, light |
+| Bold & colorful | Big type, saturated blocks, motion. Consumer products, events, campaigns. | bold, colorful, gradient, vibrant, playful |
+| Dark & technical | Dark background, monospace accents, density. Dev tools, AI, infrastructure. | dark, technical, developer, terminal, neon |
+| Warm & editorial | Serif type, photography, unhurried rhythm. Cafés, hotels, editorial, wellness. | warm, editorial, serif, cozy, organic |
+
+If they name a reference ("like Linear", "like a Japanese ryokan"), translate it into
+those keywords yourself — do not ask which category it is.
 
 ### Map the answer to blocks
 
@@ -154,8 +204,15 @@ session ends midway — keep it accurate, not optimistic.
 
 ### Locked blocks
 
-`fetch_blocks` and `get_prompt` return `unlocked: false` with the tier required. Say
-plainly which tier that block needs and let the user decide. **Never silently substitute
+`fetch_blocks` and `get_prompt` return `unlocked: false` with the tier required. Two
+levels exist and they are not the same:
+
+- **`tier: "member"` / `"blocks"` / `"all"` / a column name** — any paid pass of that
+  scope unlocks it.
+- **`tier: "lifetime"`** — only a **permanent** pass works. A yearly pass does not,
+  however high its scope. Applies to the Skill / MCP guides (`kind: "skill-mcp"`).
+
+Say plainly which one the block needs and let the user decide. **Never silently substitute
 a different block to dodge the paywall** — they planned around that one. Keep building
 what is available and list the skipped ones at the end.
 
@@ -175,6 +232,8 @@ Connect the MCP server (any MCP-capable client):
 https://motionsites.dev/api/mcp
 ```
 
-Searching needs no account. Fetching bodies, code, and scaffolds needs an API key sent
-as `Authorization: Bearer sk-ryai-...`, created at
-https://motionsites.dev/dashboard/mcp-keys
+Searching needs no account. Fetching bodies, code, and scaffolds needs an API key **on an
+account holding a permanent (lifetime) membership** — MCP access is lifetime-only, so a
+yearly pass of any tier returns `{"error":"membership_required","tier":"lifetime"}`. Key
+at https://motionsites.dev/dashboard/mcp-keys, membership at
+https://motionsites.dev/membership, sent as `Authorization: Bearer sk-ryai-...`
