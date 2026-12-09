@@ -135,10 +135,9 @@ at a time. Dependencies install once, as a union.
 | Tool | Auth | Returns |
 |---|---|---|
 | `search_prompts` | none | Matching blocks: title, description, preview, whether it ships code, which tier it needs |
-| `get_prompt` / `fetch_blocks` / `get_scaffold` | API key **+ membership** | Bodies, component code and scaffolds — gated server-side |
-| `get_prompt` | API key | One prompt body, for blocks with no prebuilt code |
-| `fetch_blocks` | API key | One signed download URL per file, plus dependencies — code never enters context |
-| `get_scaffold` | API key | Git clone URLs for a full starter template |
+| `get_prompt` | API key + permanent pass | One prompt body, for blocks with no prebuilt code |
+| `fetch_blocks` | API key + permanent pass | One signed download URL per file, plus dependencies — code never enters context |
+| `get_scaffold` | API key + permanent pass | Git clone URLs for a full starter template |
 
 An API key alone is not enough: `get_prompt`, `fetch_blocks` and `get_scaffold` check
 your membership on every call. Two levels:
@@ -160,19 +159,37 @@ sent as `Authorization: Bearer sk-ryai-...`.
 | `ryai-plan` / `ryai-build` skills | Works today |
 | `AGENTS.md` for other tools | Works today |
 | `search_prompts` | **Live** — free, no account |
-| `get_prompt` / `fetch_blocks` / `get_scaffold` | **Live** — needs an API key |
+| `get_prompt` / `fetch_blocks` / `get_scaffold` | **Live** — needs an API key + permanent pass |
 
 Everything is live. Searching needs no account; fetching bodies, code and scaffolds
-needs an API key **and an active membership**, both from
+needs an API key **and a permanent pass**, both from
 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys).
 
 ---
 
 ## Pricing
 
-Browsing and searching are free. Fetching prompt bodies, component code and scaffolds
-needs a membership — **$39–$269/year**, or a one-time lifetime pass, depending on tier.
-The Skill / MCP guides are sold with the permanent tiers only.
+Browsing and searching are free; fetching bodies, component code and scaffolds needs a
+membership. Current tiers (the site is authoritative):
+
+| Tier | Covers | Annual | Lifetime |
+|---|---|---|---|
+| Motionsites prompts | The site's prompt library | ¥59 / $39 | ¥99 / $69 |
+| 21st.dev + ReactBits | Brand component column | ¥99 / $69 | ¥159 / $109 |
+| Opus video | Opus video column | ¥99 / $49 | ¥139 / $89 |
+| JiroMax + Motionsites | Two-site prompt bundle | ¥159 / $109 | ¥219 / $149 |
+| All-access | Every column and source | ¥258 / $179 | ¥388 / $269 |
+
+How access works:
+
+1. **Browsing on the site follows the tier ladder.** A yearly pass opens its own column;
+   uncovered columns prompt an upgrade.
+2. **MCP fetching is permanent-pass only.** Any lifetime pass (main or column) works;
+   a yearly pass of any tier returns `{"error":"membership_required","tier":"lifetime"}`.
+   `search_prompts` stays free.
+3. **The Skill / MCP guides are permanent-pass only on the site too** — yearly passes,
+   including all-access annual, cannot open them.
+
 See [motionsites.dev](https://motionsites.dev) or [ryai.ai](https://ryai.ai).
 
 ## Links

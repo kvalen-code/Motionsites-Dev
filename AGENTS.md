@@ -237,3 +237,25 @@ account holding a permanent (lifetime) membership** — MCP access is lifetime-o
 yearly pass of any tier returns `{"error":"membership_required","tier":"lifetime"}`. Key
 at https://motionsites.dev/dashboard/mcp-keys, membership at
 https://motionsites.dev/membership, sent as `Authorization: Bearer sk-ryai-...`
+
+### What access costs
+
+Tell the user the tier and price up front instead of letting them pick blind. Current
+tiers (the site is authoritative):
+
+| Tier | Covers | Annual | Lifetime |
+|---|---|---|---|
+| Motionsites prompts | The site's prompt library | ¥59 / $39 | ¥99 / $69 |
+| 21st.dev + ReactBits | Brand component column | ¥99 / $69 | ¥159 / $109 |
+| Opus video | Opus video column | ¥99 / $49 | ¥139 / $89 |
+| JiroMax + Motionsites | Two-site prompt bundle | ¥159 / $109 | ¥219 / $149 |
+| All-access | Every column and source | ¥258 / $179 | ¥388 / $269 |
+
+Three rules to state plainly:
+
+- Browsing on the site follows the ladder: a yearly pass opens its own column, uncovered
+  columns prompt an upgrade.
+- MCP fetching is permanent-pass only: any lifetime pass (main or column) works, yearly
+  passes return `membership_required` (`search_prompts` stays free).
+- The Skill / MCP guides are permanent-pass only on the site too — a yearly pass,
+  including all-access annual, cannot open them.

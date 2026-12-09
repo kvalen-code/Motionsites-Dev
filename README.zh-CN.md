@@ -135,9 +135,9 @@ Tailwind CSS、Framer Motion / Motion、GSAP、Lucide。
 | 工具 | 鉴权 | 返回 |
 |---|---|---|
 | `search_prompts` | 无需 | 匹配的区块：标题、描述、预览图、是否带代码、需要哪个会员档 |
-| `get_prompt` | API Key | 单条提示词正文，用于没有现成代码的区块 |
-| `fetch_blocks` | API Key | 每个文件一个签名下载地址 + 依赖清单——代码不进上下文 |
-| `get_scaffold` | API Key | 完整脚手架模板的 git clone 地址 |
+| `get_prompt` | API Key + 永久通行证 | 单条提示词正文，用于没有现成代码的区块 |
+| `fetch_blocks` | API Key + 永久通行证 | 每个文件一个签名下载地址 + 依赖清单——代码不进上下文 |
+| `get_scaffold` | API Key + 永久通行证 | 完整脚手架模板的 git clone 地址 |
 
 光有 API Key 不够：`get_prompt`、`fetch_blocks`、`get_scaffold` 每次调用都会校验会员身份。两档：
 
@@ -156,17 +156,32 @@ API Key 在 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboa
 | `ryai-plan` / `ryai-build` 技能 | 已可用 |
 | 面向其它工具的 `AGENTS.md` | 已可用 |
 | `search_prompts` | **已上线**——免费，无需账号 |
-| `get_prompt` / `fetch_blocks` / `get_scaffold` | **已上线**——需要 API Key |
+| `get_prompt` / `fetch_blocks` / `get_scaffold` | **已上线**——需要 API Key + 永久通行证 |
 
-全部已上线。搜索不需要账号；取正文、代码与脚手架需要 API Key **与有效会员**，
+全部已上线。搜索不需要账号；取正文、代码与脚手架需要 API Key **与永久通行证**，
 两者都在 [motionsites.dev/dashboard/mcp-keys](https://motionsites.dev/dashboard/mcp-keys) 获取。
 
 ---
 
 ## 价格
 
-浏览与搜索免费。取提示词正文、组件代码与脚手架需要会员——
-按档位 **$39–$269/年**，或一次性永久通行证；Skill / MCP 接入说明只随永久档提供。
+浏览与搜索免费；取正文、组件代码与脚手架需要会员。当前档位（价格以站内为准）：
+
+| 档位 | 覆盖范围 | 年费 | 永久 |
+|---|---|---|---|
+| Motionsites 提示词 | 站内提示词库 | ¥59 / $39 | ¥99 / $69 |
+| 21st.dev + ReactBits | 品牌组件栏目 | ¥99 / $69 | ¥159 / $109 |
+| Opus 视频 | Opus 视频栏目 | ¥99 / $49 | ¥139 / $89 |
+| JiroMax + Motionsites | 双站点提示词 | ¥159 / $109 | ¥219 / $149 |
+| 全站 | 所有栏目与来源 | ¥258 / $179 | ¥388 / $269 |
+
+三条使用规则：
+
+1. **站内浏览按档位**：年费可看对应内容，未覆盖的栏目会提示升级。
+2. **MCP 取正文/代码/脚手架只认永久通行证**：任意永久档（主会员或栏目永久）均可；
+   年费一律返回 `{"error":"membership_required","tier":"lifetime"}`，`search_prompts` 仍免费。
+3. **Skill / MCP 接入说明在站内也只随永久档提供**：年费档（含全站年费）看不到。
+
 详见 [motionsites.dev](https://motionsites.dev) 或 [ryai.ai](https://ryai.ai)。
 
 ## 链接

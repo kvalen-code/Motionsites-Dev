@@ -153,6 +153,17 @@ in `PROJECT.md` and building is the next step.
 `search_prompts` is free and needs no account — always run it before asking anyone to
 sign up. Fetching bodies, component code and scaffolds needs a membership.
 
+Current tiers and prices, so you can quote them instead of sending the user hunting
+(the site is authoritative):
+
+| Tier | Covers | Annual | Lifetime |
+|---|---|---|---|
+| Motionsites prompts | The site's prompt library | ¥59 / $39 | ¥99 / $69 |
+| 21st.dev + ReactBits | Brand component column | ¥99 / $69 | ¥159 / $109 |
+| Opus video | Opus video column | ¥99 / $49 | ¥139 / $89 |
+| JiroMax + Motionsites | Two-site prompt bundle | ¥159 / $109 | ¥219 / $149 |
+| All-access | Every column and source | ¥258 / $179 | ¥388 / $269 |
+
 MCP fetching itself is **lifetime-only**: `get_prompt`, `fetch_blocks` and `get_scaffold`
 return `{"error":"membership_required","tier":"lifetime"}` for any yearly pass. So a plan
 is worth building only for someone holding a permanent membership — ask early rather than

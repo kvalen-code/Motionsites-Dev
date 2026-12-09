@@ -94,7 +94,9 @@ Two different failures, and they are not the same:
   pass. Every `get_prompt` / `fetch_blocks` / `get_scaffold` call needs one: MCP access
   is lifetime-only, and a yearly pass of any tier does not work. Stop and tell the user;
   retrying the same call will keep failing. `search_prompts` still works, so keep
-  planning with it.
+  planning with it. Prices, per tier: annual ¥59–¥258 ($39–$179), lifetime ¥99–¥388
+  ($69–$269) — all-access is the top row; quote the exact tier at
+  https://motionsites.dev/membership instead of guessing.
 - **`{"unlocked":false,"tier":"..."}`** — the account has a permanent pass but this one
   item sits above it. `tier: "lifetime"` means the same thing as above for the Skill / MCP
   guides (`kind: "skill-mcp"`); `"member"` / `"blocks"` / `"all"` / a column name means a
